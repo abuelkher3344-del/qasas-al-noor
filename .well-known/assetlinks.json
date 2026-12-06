@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.abuelkher3344_del.qasasalnoor",
+      "sha256_cert_fingerprints": [
+        "B2:28:2F:C9:5A:74:0C:24:62:6D:14:C7:1C:E9:0B:88:DF:25:19:22:3D:1A:E5:00:45:BA:4F:DF:9D:D3:2C:61"
+      ]
+    }
+  }
+]
