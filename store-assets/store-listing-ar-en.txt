@@ -1,0 +1,57 @@
+============================================================
+GOOGLE PLAY STORE LISTING — ASO (العربية & English)
+تطبيق: موسوعة قصص النور برو — Qasas Al-Noor Pro
+Package ID: io.github.abuelkher3344_del.qasasalnoor
+============================================================
+
+--- العربية (Arabic - ar) ---
+
+اسم التطبيق (App Name - max 30 chars):
+موسوعة قصص النور برو
+
+الوصف المختصر (Short Description - max 80 chars):
+قصص الأنبياء والخلفاء والصحابة والتابعين موثقة بالقرآن والسنة مقروءة ومسموعة
+
+الوصف الكامل (Full Description):
+موسوعة قصص النور برو — رفيقك اليومي لقراءة والاستماع إلى قصص بداية الخليقة والأنبياء والخلفاء الراشدين والصحابة والتابعين بأسلوب قصصي شيّق وموثق بالآيات القرآنية بالرسم العثماني والأحاديث النبوية الصحيحة، وتعمل أونلاين وأوفلاين بدون إنترنت!
+
+★ محتوى الموسوعة الشامل (53 سيرة موثقة بالترتيب الزمني):
+• بداية الخليقة: العرش والماء، القلم واللوح المحفوظ، خلق السماوات والأرض والملائكة والجن.
+• جميع الأنبياء الخمسة والعشرين بالترتيب الكامل: من آدم وإدريس ونوح وهود وصالح وإبراهيم وموسى وعيسى عليهم السلام، وختاماً السيرة النبوية الكاملة لسيدنا محمد ﷺ.
+• الخلفاء الراشدون الأربعة بحذافيرها: أبو بكر الصديق، عمر بن الخطاب، عثمان بن عفان، وعلي بن أبي طالب رضي الله عنهم.
+• سِير الصحابة الكرام: العشرة المبشرون بالجنة، أمهات المؤمنين والصحابيات الجليلات (خديجة، عائشة، فاطمة، سمية، نسيبة)، وقادة ومشاهير الصحابة (خالد بن الوليد، بلال بن رباح، سلمان الفارسي، مصعب بن عمير، عمرو بن العاص، عبد الله بن مسعود).
+• سِير التابعين والأئمة: عمر بن عبد العزيز، الحسن البصري، سعيد بن المسيب، أويس القرني، عروة بن الزبير، وعطاء بن أبي رباح.
+
+★ مميزات التطبيق الاحترافية:
+• توثيق مدمج بالأدلة: بطاقات دليل قرآني بخط Amiri Quran العثماني، وبطاقات أحاديث صحيحة مع تخريجها (البخاري ومسلم).
+• مقروء ومسموع معاً: محرك قارئ قصصي متزامن يظلّل الفقرة المقروءة تلقائياً مع التحكم في السرعة ومؤقت النوم للاستماع قبل النوم.
+• يعمل بدون إنترنت (أوفلاين 100%): زر تحميل لكل قصة أو قسم أو للموسوعة بالكامل في IndexedDB.
+• 3 أوضاع قراءة فاخرة ومريحة للعين: الوضع الفاخر المضيء، وضع ورق المخطوطات (Sepia)، والوضع الليلي الهادئ، مع التحكم بحجم الخط وتباعد السطور.
+• أدوات تفاعلية فريدة: الخط الزمني التفاعلي، شجرة نسب الأنبياء التفاعلية من آدم إلى محمد ﷺ، الفهرس الشجري الشامل، محرك بحث فوري بدون تشكيل، دروس وعبر + اختبار تفاعلي من 3 أسئلة في نهاية كل قصة، ومشاركة أي دليل كبطاقة صورة فخمة لواتساب.
+
+الكلمات المفتاحية (Keywords / Tags):
+قصص الأنبياء، السيرة النبوية، الخلفاء الراشدون، قصص الصحابة، التابعين، قصص إسلامية بدون نت، قصص الأنبياء مسموعة، شجرة الأنبياء، موسوعة إسلامية، قصص القرآن، قصص قبل النوم إسلامية.
+
+============================================================
+
+--- English (en-US) ---
+
+App Name (max 30 chars):
+Qasas Al-Noor Pro
+
+Short Description (max 80 chars):
+Stories of Prophets, Caliphs & Companions with Quran & Hadith evidence — Offline
+
+Full Description:
+Qasas Al-Noor Pro is a comprehensive, authentic Islamic encyclopedia featuring the complete chronological stories of Creation, all 25 Prophets mentioned in the Quran, the full Seerah of Prophet Muhammad (PBUH), the Four Rightly Guided Caliphs, the Noble Companions, and the Great Tabi'in — verified with Uthmani Quranic verses and authentic Hadith references.
+
+Key Features:
+• 53 Verified Chronological Entries organized into clear chapters with embedded Quran & Sahih Hadith evidence cards.
+• Read & Listen Together: Follow-along Arabic TTS narrator with automatic paragraph highlighting, speed control (0.75x–1.75x), sleep timer, and persistent mini player.
+• 100% Offline Support: Save individual stories, sections, or the entire encyclopedia locally via IndexedDB.
+• 3 Eye-Friendly Reading Modes: Luxury Light, Manuscript Sepia, and Calm Night mode, with instant font size & line spacing controls.
+• Interactive Learning Tools: Interactive Timeline, Prophet Lineage Tree (Adam to Muhammad PBUH), diacritic-insensitive instant search, key lessons, 3-question interactive quiz per story, and luxury shareable image cards.
+
+Category: Books & Reference / Education
+Privacy Policy URL: https://abuelkher3344-del.github.io/qasas-al-noor/privacy.html
+Developer Email: abuelkher3344@gmail.com

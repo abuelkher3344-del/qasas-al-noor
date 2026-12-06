@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #FBF8F1;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F4EFE3;
+  --bg-sidebar: #FFFFFF;
+  --border-gold: #E4D09E;
+  --border-subtle: #EAE2CE;
+  --text-primary: #172536;
+  --text-secondary: #4A5B6C;
+  --text-muted: #708090;
+  --accent-emerald: #047857;
+  --accent-emerald-dark: #065F46;
+  --accent-emerald-soft: #ECFDF5;
+  --accent-gold: #C69320;
+  --accent-gold-soft: #FEF9E7;
+  --accent-navy: #1E3A5F;
+  --accent-navy-soft: #EFF4FA;
+  --highlight-tts: #FEF3C7;
+  --highlight-tts-border: #C69320;
+}
+
+[data-theme="sepia"] {
+  --bg-page: #F3E9D2;
+  --bg-card: #FAF3E3;
+  --bg-elevated: #EADCC0;
+  --bg-sidebar: #F7EEDB;
+  --border-gold: #D1B27A;
+  --border-subtle: #DFCFAF;
+  --text-primary: #2F2418;
+  --text-secondary: #5B4935;
+  --text-muted: #7C6850;
+  --accent-emerald: #0B6B50;
+  --accent-emerald-dark: #07513C;
+  --accent-emerald-soft: #E5F0E8;
+  --accent-gold: #A97614;
+  --accent-gold-soft: #F3E4BF;
+  --accent-navy: #243C5A;
+  --accent-navy-soft: #E4E8ED;
+  --highlight-tts: #EFE0B8;
+  --highlight-tts-border: #A97614;
+}
+
+[data-theme="night"] {
+  --bg-page: #0B131E;
+  --bg-card: #132030;
+  --bg-elevated: #1A2B40;
+  --bg-sidebar: #0F1A28;
+  --border-gold: #3C3522;
+  --border-subtle: #203247;
+  --text-primary: #E8EFF7;
+  --text-secondary: #AFC0D4;
+  --text-muted: #7B91AA;
+  --accent-emerald: #10B981;
+  --accent-emerald-dark: #059669;
+  --accent-emerald-soft: #0F2D28;
+  --accent-gold: #E0B24C;
+  --accent-gold-soft: #282315;
+  --accent-navy: #7CB2E8;
+  --accent-navy-soft: #172A40;
+  --highlight-tts: #1F3242;
+  --highlight-tts-border: #E0B24C;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-story {
+  font-family: 'Amiri', Georgia, serif;
+}
+
+.font-quran {
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  line-height: 2.25;
+}
+
+.font-ui {
+  font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+}
+
+/* Crisp Islamic pattern header accent (pure CSS, zero blur, 60fps) */
+.hero-banner-bg {
+  background: linear-gradient(135deg, #065F46 0%, #047857 52%, #1E3A5F 100%);
+}
+
+[data-theme="night"] .hero-banner-bg {
+  background: linear-gradient(135deg, #0E2A26 0%, #133832 52%, #13253D 100%);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #C69320 0%, #E0B24C 100%);
+}
+
+.card-luxury {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-gold);
+}
+
+.card-subtle {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.scroll-area {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-area::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-area::-webkit-scrollbar-thumb {
+  background-color: var(--border-gold);
+  border-radius: 999px;
+}
