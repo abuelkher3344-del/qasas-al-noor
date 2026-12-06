@@ -6,3 +6,5 @@ dist/
 *.aab
 signing-info.txt
 .DS_Store
+
+*.tsbuildinfo
