@@ -739,6 +739,7 @@ export function App() {
             <StoryReaderView
               story={currentStory}
               settings={settings}
+              initialProgress={lastProgress?.storyId === currentStory.id ? lastProgress : null}
               isFavorite={favorites.includes(currentStory.id)}
               isOffline={offlineIds.has(currentStory.id)}
               activeSegment={audio.activeSegment}
