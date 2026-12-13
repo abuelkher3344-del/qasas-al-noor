@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --bg-page: #FBF8F1;
-  --bg-card: #FFFFFF;
-  --bg-elevated: #F4EFE3;
-  --bg-sidebar: #FFFFFF;
-  --border-gold: #E4D09E;
-  --border-subtle: #EAE2CE;
-  --text-primary: #172536;
-  --text-secondary: #4A5B6C;
-  --text-muted: #708090;
+  --bg-page: #f6f1e7;
+  --bg-card: #faf5ea;
+  --bg-elevated: #efe6d5;
+  --bg-sidebar: #f6f1e7;
+  --border-gold: #dcc48e;
+  --border-subtle: #e4d9c3;
+  --text-primary: #1f2421;
+  --text-secondary: #414944;
+  --text-muted: #656e68;
   --accent-emerald: #047857;
   --accent-emerald-dark: #065F46;
-  --accent-emerald-soft: #ECFDF5;
-  --accent-gold: #C69320;
-  --accent-gold-soft: #FEF9E7;
+  --accent-emerald-soft: #e8f3ec;
+  --accent-gold: #b47e14;
+  --accent-gold-soft: #f5ebd4;
   --accent-navy: #1E3A5F;
-  --accent-navy-soft: #EFF4FA;
-  --highlight-tts: #FEF3C7;
-  --highlight-tts-border: #C69320;
+  --accent-navy-soft: #e8edf4;
+  --highlight-tts: #f5ebd4;
+  --highlight-tts-border: #b47e14;
 }
 
 [data-theme="sepia"] {
@@ -83,7 +83,8 @@ body,
 }
 
 .font-story {
-  font-family: 'Amiri', Georgia, serif;
+  font-family: 'Amiri', 'Tajawal', Georgia, serif;
+  text-rendering: optimizeLegibility;
 }
 
 .font-quran {

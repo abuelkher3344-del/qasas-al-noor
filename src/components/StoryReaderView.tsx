@@ -7,26 +7,18 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
-  Headphones,
   Lightbulb,
   MapPin,
   Minus,
   Plus,
-  RotateCcw,
-  Share2,
-  Sparkles,
   Sun,
   Moon,
-  ScrollText,
-  HelpCircle,
-  Check,
-  X
+  ScrollText
 } from 'lucide-react';
 import { ReaderSettings, StoryEntry, ThemeMode } from '../types';
 import { NarrationSegment } from '../hooks/useStoryAudio';
 import { ArabicVoiceOption } from '../utils/arabicNarration';
 import { StoryIconSVG } from './IslamicIcons';
-import { shareQuoteCard } from '../utils/shareCard';
 
 interface StoryReaderViewProps {
   story: StoryEntry;
@@ -55,27 +47,19 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
   isFavorite,
   isOffline,
   activeSegment,
-  voiceOptions,
-  selectedVoiceId,
-  onSelectVoice,
   prevStory,
   nextStory,
   onBack,
   onSelectStory,
   onToggleFavorite,
   onToggleOffline,
-  onPlayStory,
-  onRestartStory,
   onUpdateSettings,
   onSaveProgress
 }) => {
   const [activeChapterId, setActiveChapterId] = useState(story.chapters[0]?.id ?? '');
-  const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
-  const [sharingStatus, setSharingStatus] = useState<string | null>(null);
 
   useEffect(() => {
     setActiveChapterId(story.chapters[0]?.id ?? '');
-    setQuizAnswers({});
     onSaveProgress(story.id, story.chapters[0]?.id ?? '', 0);
   }, [story.id]);
 
@@ -90,24 +74,6 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
     }
   }, [activeSegment, story.id]);
 
-  const handleShare = async (params: {
-    badge: string;
-    title: string;
-    body: string;
-    source: string;
-    isQuran?: boolean;
-  }) => {
-    setSharingStatus('جاري تجهيز البطاقة الفخمة...');
-    await shareQuoteCard(params);
-    setSharingStatus('تم تجهيز بطاقة المشاركة بنجاح ✓');
-    setTimeout(() => setSharingStatus(null), 2600);
-  };
-
-  const correctCount = story.quiz.reduce(
-    (acc, q, idx) => (quizAnswers[idx] === q.correctIndex ? acc + 1 : acc),
-    0
-  );
-
   const themeBtns: { id: ThemeMode; label: string; icon: React.ReactNode }[] = [
     { id: 'light', label: 'مضيء', icon: <Sun className="w-3.5 h-3.5" /> },
     { id: 'sepia', label: 'مخطوطة', icon: <ScrollText className="w-3.5 h-3.5" /> },
@@ -115,7 +81,7 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
   ];
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-3 sm:px-6 pb-36 pt-3 space-y-5">
+    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pb-24 pt-3 space-y-5">
       {/* Top Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <button
@@ -129,39 +95,6 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
         </button>
 
         <div className="flex items-center gap-1.5 flex-wrap">
-          <button
-            type="button"
-            onClick={() => onPlayStory(story)}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white cursor-pointer"
-            style={{ backgroundColor: 'var(--accent-emerald)' }}
-          >
-            <Headphones className="w-4 h-4" />
-            <span>استمع للقصة كاملة</span>
-          </button>
-
-          <select
-            aria-label="صوت الراوي العربي"
-            value={selectedVoiceId}
-            onChange={(e) => onSelectVoice(e.target.value)}
-            className="px-2.5 py-2 rounded-xl text-xs font-bold card-subtle cursor-pointer outline-none"
-            style={{ color: 'var(--text-primary)', backgroundColor: 'var(--bg-card)' }}
-          >
-            {voiceOptions.map((v) => (
-              <option key={v.id} value={v.id}>
-                {v.label}
-              </option>
-            ))}
-          </select>
-
-          <button
-            type="button"
-            onClick={() => onRestartStory(story)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold card-subtle cursor-pointer"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            <RotateCcw className="w-4 h-4" />
-            <span>إعادة من البداية</span>
-          </button>
 
           <button
             type="button"
@@ -190,15 +123,6 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
           </button>
         </div>
       </div>
-
-      {sharingStatus && (
-        <div
-          className="rounded-xl px-4 py-2.5 text-sm font-bold text-center text-white"
-          style={{ backgroundColor: 'var(--accent-emerald)' }}
-        >
-          {sharingStatus}
-        </div>
-      )}
 
       {/* Hero Story Header */}
       <div className="hero-banner-bg rounded-2xl p-5 sm:p-7 text-white relative overflow-hidden">
@@ -247,7 +171,7 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
             className="px-3 py-1 rounded-full text-xs font-extrabold"
             style={{ backgroundColor: 'var(--accent-emerald-soft)', color: 'var(--accent-emerald)' }}
           >
-            قراءة متتابعة ومسموعة
+            قراءة متتابعة وموثّقة
           </span>
         </div>
 
@@ -376,7 +300,7 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
       <div className="space-y-5">
         {story.chapters.map((ch, chIdx) => (
           <article key={ch.id} id={`chapter-${ch.id}`} className="card-luxury rounded-2xl p-5 sm:p-7 space-y-4">
-            <div className="flex items-center justify-between gap-2 pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
               <div>
                 <span
                   className="text-[11px] font-bold px-2.5 py-0.5 rounded-full"
@@ -388,15 +312,6 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
                   {ch.title}
                 </h2>
               </div>
-              <button
-                type="button"
-                onClick={() => onPlayStory(story, ch.id, 0)}
-                className="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 shrink-0 cursor-pointer"
-                style={{ backgroundColor: 'var(--accent-gold-soft)', color: 'var(--accent-gold)' }}
-              >
-                <Headphones className="w-3.5 h-3.5" />
-                <span>اسمع الفصل</span>
-              </button>
             </div>
 
             <div className="space-y-4">
@@ -409,9 +324,7 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
                   <p
                     key={pIdx}
                     id={`para-${ch.id}-${pIdx}`}
-                    onClick={() => onPlayStory(story, ch.id, pIdx)}
-                    title="اضغط للاستماع من هذه الفقرة"
-                    className="font-story rounded-xl px-3 py-2 cursor-pointer transition-colors"
+                    className="font-story rounded-xl px-3 py-2 transition-colors"
                     style={{
                       fontSize: `${settings.fontSize}px`,
                       lineHeight: settings.lineHeight,
@@ -428,61 +341,28 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
               })}
             </div>
 
-            {/* Embedded Evidence Cards */}
+            {/* Concise Single-Line Evidence Quotes */}
             {ch.evidences.length > 0 && (
-              <div className="space-y-3 pt-2">
+              <div className="pt-2 space-y-1.5 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
                 {ch.evidences.map((ev, evIdx) => {
                   const isQuran = ev.type === 'quran';
                   return (
-                    <div
+                    <p
                       key={evIdx}
-                      className="rounded-2xl p-4 sm:p-5 space-y-2.5"
-                      style={{
-                        backgroundColor: isQuran ? 'var(--accent-emerald-soft)' : 'var(--accent-gold-soft)',
-                        border: `1.5px solid ${isQuran ? 'var(--accent-emerald)' : 'var(--accent-gold)'}`
-                      }}
+                      className={isQuran ? 'font-quran text-sm sm:text-base leading-relaxed' : 'font-story text-sm sm:text-base leading-relaxed'}
+                      style={{ color: 'var(--text-secondary)' }}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className="text-xs font-extrabold flex items-center gap-1.5"
-                          style={{ color: isQuran ? 'var(--accent-emerald)' : 'var(--accent-gold)' }}
-                        >
-                          <Sparkles className="w-4 h-4" />
-                          {isQuran ? 'دليل قرآني موثّق' : 'دليل نبوي شريف'}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleShare({
-                              badge: isQuran ? 'دليل قرآني من موسوعة قصص النور' : 'حديث شريف من موسوعة قصص النور',
-                              title: story.name,
-                              body: ev.text,
-                              source: ev.source,
-                              isQuran
-                            })
-                          }
-                          className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer"
-                          style={{ backgroundColor: 'var(--bg-card)', color: 'var(--text-primary)' }}
-                        >
-                          <Share2 className="w-3.5 h-3.5" />
-                          <span>مشاركة كبطاقة</span>
-                        </button>
-                      </div>
-
-                      <p
-                        className={isQuran ? 'font-quran text-center' : 'font-story'}
-                        style={{
-                          fontSize: `${Math.min(28, settings.fontSize + (isQuran ? 3 : 0))}px`,
-                          color: 'var(--text-primary)'
-                        }}
-                      >
-                        {isQuran ? `﴿ ${ev.text} ﴾` : ev.text}
-                      </p>
-
-                      <div className="text-xs font-bold text-left" style={{ color: 'var(--text-secondary)' }}>
-                        — {ev.source}
-                      </div>
-                    </div>
+                      <span className="font-bold" style={{ color: isQuran ? 'var(--accent-emerald)' : 'var(--accent-gold)' }}>
+                        {isQuran ? '﴿' : '«'}
+                      </span>
+                      {ev.text}
+                      <span className="font-bold" style={{ color: isQuran ? 'var(--accent-emerald)' : 'var(--accent-gold)' }}>
+                        {isQuran ? '﴾' : '»'}
+                      </span>{' '}
+                      <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                        ({ev.source})
+                      </span>
+                    </p>
                   );
                 })}
               </div>
@@ -498,22 +378,6 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
             <Lightbulb className="w-5 h-5" />
             <span>الدروس والعِبر المستفادة</span>
           </h3>
-          <button
-            type="button"
-            onClick={() =>
-              handleShare({
-                badge: 'دروس وعِبر من موسوعة قصص النور',
-                title: story.name,
-                body: story.lessons.join(' • '),
-                source: story.title
-              })
-            }
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer"
-            style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-primary)' }}
-          >
-            <Share2 className="w-3.5 h-3.5" />
-            <span>مشاركة العبر</span>
-          </button>
         </div>
 
         <ul className="space-y-2.5">
@@ -531,82 +395,6 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* Interactive 3-Question Quiz */}
-      <section className="card-luxury rounded-2xl p-5 sm:p-6 space-y-4">
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-extrabold flex items-center gap-2" style={{ color: 'var(--accent-navy)' }}>
-            <HelpCircle className="w-5 h-5" />
-            <span>اختبر معلوماتك ({story.quiz.length} أسئلة)</span>
-          </h3>
-          {Object.keys(quizAnswers).length === story.quiz.length && (
-            <span
-              className="px-3 py-1 rounded-full text-xs font-extrabold text-white"
-              style={{ backgroundColor: 'var(--accent-emerald)' }}
-            >
-              نتيجتك: {correctCount} / {story.quiz.length}
-            </span>
-          )}
-        </div>
-
-        <div className="space-y-4">
-          {story.quiz.map((q, qIdx) => {
-            const chosen = quizAnswers[qIdx];
-            const isAnswered = chosen !== undefined;
-            return (
-              <div
-                key={qIdx}
-                className="rounded-xl p-4 space-y-2.5"
-                style={{ backgroundColor: 'var(--bg-elevated)' }}
-              >
-                <div className="font-bold text-sm sm:text-base" style={{ color: 'var(--text-primary)' }}>
-                  {qIdx + 1}. {q.question}
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {q.options.map((opt, optIdx) => {
-                    const isSelected = chosen === optIdx;
-                    const isCorrect = optIdx === q.correctIndex;
-                    let bg = 'var(--bg-card)';
-                    let border = 'var(--border-subtle)';
-                    if (isAnswered) {
-                      if (isCorrect) {
-                        bg = 'var(--accent-emerald-soft)';
-                        border = 'var(--accent-emerald)';
-                      } else if (isSelected && !isCorrect) {
-                        bg = '#FEE2E2';
-                        border = '#DC2626';
-                      }
-                    }
-                    return (
-                      <button
-                        key={optIdx}
-                        type="button"
-                        disabled={isAnswered}
-                        onClick={() => setQuizAnswers((prev) => ({ ...prev, [qIdx]: optIdx }))}
-                        className="text-right px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 cursor-pointer"
-                        style={{
-                          backgroundColor: bg,
-                          border: `1.5px solid ${border}`,
-                          color: isSelected && !isCorrect ? '#991B1B' : 'var(--text-primary)'
-                        }}
-                      >
-                        <span>{opt}</span>
-                        {isAnswered && isCorrect && <Check className="w-4 h-4 text-emerald-600 shrink-0" />}
-                        {isAnswered && isSelected && !isCorrect && <X className="w-4 h-4 text-red-600 shrink-0" />}
-                      </button>
-                    );
-                  })}
-                </div>
-                {isAnswered && (
-                  <div className="text-xs font-semibold pt-1" style={{ color: 'var(--accent-emerald)' }}>
-                    التوضيح: {q.explanation}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
       </section>
 
       {/* Previous / Next Story Footer */}

@@ -713,19 +713,6 @@ export function App() {
                           >
                             اقرأ القصة
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              openStory(story.id);
-                              audio.playStory(story);
-                            }}
-                            title="استماع فوري"
-                            className="px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer"
-                            style={{ backgroundColor: 'var(--accent-gold-soft)', color: 'var(--accent-gold)' }}
-                          >
-                            <Play className="w-3.5 h-3.5" />
-                            <span>استمع</span>
-                          </button>
                         </div>
 
                         <button
