@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bookmark,
   BookOpen,
@@ -12,6 +12,7 @@ import {
   Moon,
   ScrollText,
   Search,
+  ShieldCheck,
   Sun,
   Trash2,
   WifiOff,
@@ -41,6 +42,13 @@ import { LineageTreeView } from './components/LineageTreeView';
 import { SearchView } from './components/SearchView';
 import { IndexTreeView } from './components/IndexTreeView';
 import { MiniPlayer } from './components/MiniPlayer';
+import {
+  initializeAdMob,
+  isPrivacyOptionsRequired,
+  showAdPrivacyOptions,
+  showHomeBanner,
+  showInterstitialAd
+} from './utils/adMob';
 
 const SETTINGS_KEY = 'qasas_noor_settings_v1';
 const FAVORITES_KEY = 'qasas_noor_favorites_v1';
@@ -58,6 +66,10 @@ export function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('prophets');
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null);
   const [previousView, setPreviousView] = useState<MainView>('home');
+  const [bannerHeight, setBannerHeight] = useState(0);
+  const [bannerRefreshKey, setBannerRefreshKey] = useState(0);
+  const [privacyOptionsRequired, setPrivacyOptionsRequired] = useState(false);
+  const storyTransitionCount = useRef(0);
 
   const [settings, setSettings] = useState<ReaderSettings>(() => {
     try {
@@ -90,6 +102,55 @@ export function App() {
   const [toast, setToast] = useState<string | null>(null);
 
   const audio = useStoryAudio(settings.speechRate);
+
+  useEffect(() => {
+    void initializeAdMob().then(() => setPrivacyOptionsRequired(isPrivacyOptionsRequired()));
+  }, []);
+
+  useEffect(() => {
+    if (view !== 'home') {
+      setBannerHeight(0);
+      return;
+    }
+
+    let active = true;
+    let removeBanner: (() => Promise<void>) | undefined;
+
+    showHomeBanner((height) => {
+      if (active) setBannerHeight(height);
+    })
+      .then((cleanup) => {
+        if (active) {
+          removeBanner = cleanup;
+        } else {
+          void cleanup().catch((error) => console.error('تعذر إزالة إعلان البانر', error));
+        }
+      })
+      .catch((error) => console.error('تعذر عرض إعلان البانر', error));
+
+    return () => {
+      active = false;
+      if (removeBanner) {
+        void removeBanner().catch((error) => console.error('تعذر إزالة إعلان البانر', error));
+      }
+      setBannerHeight(0);
+    };
+  }, [view, bannerRefreshKey]);
+
+  const manageAdPrivacyOptions = () => {
+    void showAdPrivacyOptions()
+      .then((canRequestAds) => {
+        setPrivacyOptionsRequired(isPrivacyOptionsRequired());
+        setBannerHeight(0);
+        if (canRequestAds && view === 'home') {
+          setBannerRefreshKey((key) => key + 1);
+        }
+      })
+      .catch((error) => {
+        console.error('تعذر فتح خيارات خصوصية الإعلانات', error);
+        showToast('تعذر فتح خيارات الخصوصية');
+      });
+  };
 
   // Sync theme to document root
   useEffect(() => {
@@ -142,6 +203,13 @@ export function App() {
   };
 
   const openStory = (storyId: string) => {
+    if (view === 'story' && activeStoryId && activeStoryId !== storyId) {
+      storyTransitionCount.current += 1;
+      if (storyTransitionCount.current % 3 === 0) {
+        void showInterstitialAd();
+      }
+    }
+
     if (view !== 'story') setPreviousView(view);
     setActiveStoryId(storyId);
     setView('story');
@@ -249,7 +317,13 @@ export function App() {
     settings.theme === 'light' ? 'مضيء' : settings.theme === 'sepia' ? 'مخطوطة' : 'ليلي';
 
   return (
-    <div className="w-full h-[100dvh] flex overflow-hidden" style={{ backgroundColor: 'var(--bg-page)' }}>
+    <div
+      className="w-full h-[100dvh] flex overflow-hidden"
+      style={{
+        backgroundColor: 'var(--bg-page)',
+        paddingBottom: bannerHeight > 0 ? `${bannerHeight}px` : undefined
+      }}
+    >
       {/* Desktop & Tablet Luxury Right Sidebar (RTL) */}
       <aside
         className="hidden lg:flex flex-col w-[276px] shrink-0 h-full border-l"
@@ -383,6 +457,18 @@ export function App() {
           </button>
 
           <div className="flex items-center gap-1.5">
+            {privacyOptionsRequired && (
+              <button
+                type="button"
+                onClick={manageAdPrivacyOptions}
+                aria-label="خيارات خصوصية الإعلانات"
+                title="خيارات خصوصية الإعلانات"
+                className="p-2 rounded-xl cursor-pointer"
+                style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--accent-emerald)' }}
+              >
+                <ShieldCheck className="w-4 h-4" />
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setView('offline')}
@@ -669,6 +755,9 @@ export function App() {
               isFavorite={favorites.includes(currentStory.id)}
               isOffline={offlineIds.has(currentStory.id)}
               activeSegment={audio.activeSegment}
+              voiceOptions={audio.voiceOptions}
+              selectedVoiceId={audio.selectedVoiceId}
+              onSelectVoice={audio.setSelectedVoiceId}
               prevStory={prevStory}
               nextStory={nextStory}
               onBack={() => setView(previousView)}
@@ -676,6 +765,7 @@ export function App() {
               onToggleFavorite={toggleFavorite}
               onToggleOffline={toggleOfflineStory}
               onPlayStory={audio.playStory}
+              onRestartStory={audio.restartStory}
               onUpdateSettings={updateSettings}
               onSaveProgress={saveProgress}
             />
@@ -826,10 +916,15 @@ export function App() {
           totalSegments={audio.totalSegments}
           speechRate={settings.speechRate}
           sleepMinutesLeft={audio.sleepMinutesLeft}
+          voiceOptions={audio.voiceOptions}
+          selectedVoiceId={audio.selectedVoiceId}
+          voiceNotice={audio.voiceNotice}
+          onSelectVoice={audio.setSelectedVoiceId}
           onTogglePlayPause={audio.togglePlayPause}
           onNext={audio.nextSegment}
           onPrev={audio.prevSegment}
           onStop={audio.stop}
+          onRestartStory={audio.restartStory}
           onChangeRate={(r) => updateSettings({ speechRate: r })}
           onSetSleepTimer={audio.setSleepTimer}
           onOpenStory={openStory}

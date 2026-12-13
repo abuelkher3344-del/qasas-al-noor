@@ -1,0 +1,62 @@
+{
+  "id": "/qasas-al-noor/",
+  "name": "موسوعة قصص النور برو — Qasas Al-Noor Pro",
+  "short_name": "قصص النور برو",
+  "description": "موسوعة إسلامية شاملة موثقة بالقرآن والسنة لقصص بداية الخليقة والأنبياء والخلفاء الراشدين والصحابة والتابعين، مقروءة ومسموعة أونلاين وأوفلاين.",
+  "start_url": "/qasas-al-noor/",
+  "scope": "/qasas-al-noor/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#047857",
+  "background_color": "#FBF8F1",
+  "categories": ["books", "education", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "قصص الأنبياء",
+      "short_name": "الأنبياء",
+      "url": "/qasas-al-noor/?section=prophets",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "الخلفاء الراشدون",
+      "short_name": "الخلفاء",
+      "url": "/qasas-al-noor/?section=caliphs",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "الخط الزمني",
+      "short_name": "الخط الزمني",
+      "url": "/qasas-al-noor/?view=timeline",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

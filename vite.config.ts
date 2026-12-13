@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  base: '/qasas-al-noor/',
+  base: './',
   plugins: [react(), tailwindcss()],
   build: {
     outDir: 'dist',

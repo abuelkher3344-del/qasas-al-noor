@@ -12,6 +12,7 @@ import {
   MapPin,
   Minus,
   Plus,
+  RotateCcw,
   Share2,
   Sparkles,
   Sun,
@@ -23,6 +24,7 @@ import {
 } from 'lucide-react';
 import { ReaderSettings, StoryEntry, ThemeMode } from '../types';
 import { NarrationSegment } from '../hooks/useStoryAudio';
+import { ArabicVoiceOption } from '../utils/arabicNarration';
 import { StoryIconSVG } from './IslamicIcons';
 import { shareQuoteCard } from '../utils/shareCard';
 
@@ -32,6 +34,9 @@ interface StoryReaderViewProps {
   isFavorite: boolean;
   isOffline: boolean;
   activeSegment: NarrationSegment | null;
+  voiceOptions: ArabicVoiceOption[];
+  selectedVoiceId: string;
+  onSelectVoice: (voiceId: string) => void;
   prevStory?: StoryEntry;
   nextStory?: StoryEntry;
   onBack: () => void;
@@ -39,6 +44,7 @@ interface StoryReaderViewProps {
   onToggleFavorite: (storyId: string) => void;
   onToggleOffline: (story: StoryEntry) => void;
   onPlayStory: (story: StoryEntry, chapterId?: string, paragraphIndex?: number) => void;
+  onRestartStory: (story: StoryEntry) => void;
   onUpdateSettings: (partial: Partial<ReaderSettings>) => void;
   onSaveProgress: (storyId: string, chapterId: string, paragraphIndex: number) => void;
 }
@@ -49,6 +55,9 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
   isFavorite,
   isOffline,
   activeSegment,
+  voiceOptions,
+  selectedVoiceId,
+  onSelectVoice,
   prevStory,
   nextStory,
   onBack,
@@ -56,6 +65,7 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
   onToggleFavorite,
   onToggleOffline,
   onPlayStory,
+  onRestartStory,
   onUpdateSettings,
   onSaveProgress
 }) => {
@@ -121,12 +131,36 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
         <div className="flex items-center gap-1.5 flex-wrap">
           <button
             type="button"
-            onClick={() => onPlayStory(story, activeChapterId, 0)}
+            onClick={() => onPlayStory(story)}
             className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white cursor-pointer"
             style={{ backgroundColor: 'var(--accent-emerald)' }}
           >
             <Headphones className="w-4 h-4" />
-            <span>استمع للقصة</span>
+            <span>استمع للقصة كاملة</span>
+          </button>
+
+          <select
+            aria-label="صوت الراوي العربي"
+            value={selectedVoiceId}
+            onChange={(e) => onSelectVoice(e.target.value)}
+            className="px-2.5 py-2 rounded-xl text-xs font-bold card-subtle cursor-pointer outline-none"
+            style={{ color: 'var(--text-primary)', backgroundColor: 'var(--bg-card)' }}
+          >
+            {voiceOptions.map((v) => (
+              <option key={v.id} value={v.id}>
+                {v.label}
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            onClick={() => onRestartStory(story)}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold card-subtle cursor-pointer"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            <RotateCcw className="w-4 h-4" />
+            <span>إعادة من البداية</span>
           </button>
 
           <button
@@ -197,6 +231,52 @@ export const StoryReaderView: React.FC<StoryReaderViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Full Story Reading Map */}
+      <section className="card-luxury rounded-2xl p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-extrabold" style={{ color: 'var(--text-primary)' }}>
+              القصة كاملة من البداية إلى النهاية
+            </h2>
+            <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
+              {story.chapters.length} مراحل • {story.chapters.reduce((count, chapter) => count + chapter.paragraphs.length, 0)} فقرة سردية • {story.chapters.reduce((count, chapter) => count + chapter.evidences.length, 0)} دليل موثّق
+            </p>
+          </div>
+          <span
+            className="px-3 py-1 rounded-full text-xs font-extrabold"
+            style={{ backgroundColor: 'var(--accent-emerald-soft)', color: 'var(--accent-emerald)' }}
+          >
+            قراءة متتابعة ومسموعة
+          </span>
+        </div>
+
+        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          {story.summary}
+        </p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          {story.chapters.map((chapter, index) => (
+            <button
+              key={chapter.id}
+              type="button"
+              onClick={() => {
+                setActiveChapterId(chapter.id);
+                document.getElementById(`chapter-${chapter.id}`)?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="text-right rounded-xl p-3 cursor-pointer"
+              style={{ backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)' }}
+            >
+              <div className="text-[11px] font-extrabold" style={{ color: 'var(--accent-gold)' }}>
+                المرحلة {index + 1} • {chapter.stage}
+              </div>
+              <div className="text-sm font-bold mt-1" style={{ color: 'var(--text-primary)' }}>
+                {chapter.title}
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
 
       {/* Instant Typography & Theme Controls */}
       <div className="card-luxury rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
